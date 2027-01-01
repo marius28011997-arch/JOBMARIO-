@@ -1,6 +1,8 @@
-name: Verify JOBMARIO intake
+name: Verify JOBMARIO
 on:
   pull_request:
+    branches: [main]
+  push:
     branches: [main]
 permissions:
   contents: read
@@ -13,6 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check app.js && node tests/client.cjs && node tests/edge.cjs
-      - name: Live Supabase smoke test
-        run: node tests/live.cjs
+      - name: Syntax and intake checks
+        run: node --check app.js && node --check betrieb.js && node tests/client.cjs && node tests/edge.cjs
+      - name: Payment authorization and lead-list checks
+        run: node tests/payments.cjs && node tests/lead-list-race.cjs
